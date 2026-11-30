@@ -199,8 +199,8 @@ export default function CongressPage() {
             <Handshake className="absolute right-10 top-10 h-14 w-14 text-gold/40" strokeWidth={1} />
             <span className="font-cond text-[13px] uppercase tracking-[0.24em] text-[#8a6d22]">Sponsorship</span>
             <h3 className="mt-4 font-display text-4xl font-light text-navy">Sponsorship opportunities</h3>
-            <p className="mt-4 max-w-md text-muted">Align your organisation with the advancement of paediatric rheumatology in Africa and engage an international audience of clinicians and researchers.</p>
-            <Link href="/paflar-2027/sponsorship" className="btn btn-outline mt-10">View sponsorship packages <ArrowRight className="h-4 w-4" /></Link>
+            <p className="mt-4 max-w-md text-muted">Align your organisation with the advancement of paediatric rheumatology in Africa and engage an international audience of clinicians and researchers. Contact us for a custom quote.</p>
+            <Link href="/paflar-2027/sponsorship" className="btn btn-outline mt-10">Explore sponsorship <ArrowRight className="h-4 w-4" /></Link>
           </Reveal>
         </div>
       </section>
