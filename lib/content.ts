@@ -208,7 +208,7 @@ export type Member = { name: string; role: string; title: string; place?: string
 export const committee: Member[] = [
   { role: "President", name: "Dr Ouma Devi Koussougbo", title: "Consultant Rheumatologist", place: "Victoria Hospital", officer: true, photo: "/images/team/ouma-koussougbo.jpg" },
   { role: "Vice President", name: "Dr Anupa Roshni Ramjutun Karooa", title: "Consultant Rheumatologist", place: "Victoria Hospital", officer: true },
-  { role: "Secretary", name: "Dr Kamini Boodhoo Munnee", title: "Consultant Rheumatologist", place: "Jawaharlal Nehru Hospital", officer: true },
+  { role: "Secretary", name: "Dr Kamini Boodhoo Munnee", title: "Consultant Rheumatologist", place: "Jawaharlal Nehru Hospital", officer: true, photo: "/images/team/kamini-boodhoo-munnee.jpg" },
   { role: "Vice Secretary", name: "Dr Aminah Dauhoo Fokeerbux", title: "Consultant Rheumatologist", place: "Dr A.G. Jeetoo Hospital", officer: true },
   { role: "Treasurer", name: "Dr Meetranand Thakoor", title: "Consultant Rheumatologist", place: "Sir Seewoosagur Ramgoolam National Hospital", officer: true },
   { role: "Vice Treasurer", name: "Dr Aroona Mudhu", title: "Consultant in Physical Medicine", place: "Sir Seewoosagur Ramgoolam National Hospital", officer: true, photo: "/images/team/aroona-mudhu.jpg" },
