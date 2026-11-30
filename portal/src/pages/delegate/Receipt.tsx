@@ -3,12 +3,13 @@ import { DAY_LONG, flag } from "../../data/seed";
 import { cpd, fmtDate, fmtDateTime, mur, qrPayload, usd } from "../../lib";
 import { Empty, QR, SectionHead } from "../../ui/ui";
 import { useMe } from "./Layout";
+import type { DayKey } from "../../data/types";
 
 export default function DelegateReceipt() {
   const me = useMe();
   if (me.status !== "paid") return <div className="card"><Empty icon={Lock} title="Receipt available after payment" sub="Once your payment is confirmed, your official receipt appears here and is emailed to you." /></div>;
   const lines = me.type === "mu"
-    ? me.days.map((d) => ({ item: DAY_LONG[d], sub: "Mauritian resident · day pass · 4 CPD points", amount: mur(4000) }))
+    ? me.days.map((d: DayKey) => ({ item: DAY_LONG[d], sub: "Mauritian resident · day pass · 4 CPD points", amount: mur(4000) }))
     : [{ item: `${me.category} · 3-day pass (early-bird rate)`, sub: "Pre-congress workshops 7 May + main congress 8–9 May · 12 CPD points", amount: `${usd(me.usd!)} · ${mur(me.amount)}` }];
   return (
     <div className="space-y-6">

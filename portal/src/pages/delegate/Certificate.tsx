@@ -5,7 +5,7 @@ import { useStore } from "../../data/store";
 import { qrPayload } from "../../lib";
 import { DemoBanner, QR, SectionHead } from "../../ui/ui";
 import { useMe } from "./Layout";
-import type { Registration } from "../../data/types";
+import type { DayKey, Registration } from "../../data/types";
 
 export function CertificateArt({ r, days }: { r: Registration; days: number }) {
   const code = qrPayload(r).split(":")[2];
@@ -76,7 +76,7 @@ export default function DelegateCertificate() {
           <div className="card p-5">
             <div className="text-sm font-semibold text-navy">Attendance record</div>
             <ul className="mt-3 space-y-2 text-[13px]">
-              {me.days.map((d) => (
+              {me.days.map((d: DayKey) => (
                 <li key={d} className="flex items-center justify-between rounded-lg bg-mist px-3 py-2"><span className="capitalize">{d === "fri" ? "Fri 7 May" : d === "sat" ? "Sat 8 May" : "Sun 9 May"}</span><span className={me.attendance[d] ? "font-semibold text-ok" : "text-muted"}>{me.attendance[d] ? "Checked in" : "Not yet"}</span></li>
               ))}
             </ul>

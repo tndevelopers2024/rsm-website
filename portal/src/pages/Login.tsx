@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import clsx from "clsx";
-import { ArrowLeft, ArrowRight, BadgeCheck, Eye, EyeOff, KeyRound, Landmark, LockKeyhole, Mail, QrCode, ShieldCheck, UserRound, Award, ScrollText } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, Eye, EyeOff, Landmark, LockKeyhole, Mail, QrCode, ShieldCheck, UserRound, Award, ScrollText } from "lucide-react";
 import { liveRegs, saveLive, toRegistration, useStore } from "../data/store";
 import { DEMO_DELEGATE_ID } from "../data/seed";
 import { Logo } from "../ui/ui";
@@ -59,8 +59,6 @@ export default function Login() {
     } catch { /* bad link */ }
   }, [loc.search, nav, signIn, addLive]);
   useEffect(() => { if (step === "otp") otpRef.current?.focus(); }, [step]);
-
-  const fillDemo = () => { setEmail(DEMO[role].email); setPassword(DEMO[role].password); setErr(""); };
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();

@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { Award, FileText, Home, LogOut, QrCode, ScrollText, UserRound } from "lucide-react";
 import { useStore } from "../../data/store";
 import { Avatar, Logo } from "../../ui/ui";
+import type { Registration } from "../../data/types";
 
 const links = [
   { to: "/me", label: "Overview", icon: Home, end: true },
