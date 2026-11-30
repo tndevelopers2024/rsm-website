@@ -549,4 +549,4 @@ export const aflarPhotos: Photo[] = [
 ];
 
 /* Participant & admin portal (separate Vercel project). */
-export const PORTAL_URL = (process.env.NEXT_PUBLIC_PORTAL_URL || "https://rsm-portal.vercel.app").replace(/\/$/, "");
+export const PORTAL_URL = (process.env.NEXT_PUBLIC_PORTAL_URL || "https://app.rheumatologysociety.org").replace(/\/$/, "");

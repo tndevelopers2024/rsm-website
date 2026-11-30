@@ -256,7 +256,7 @@ export default function Login() {
                   </form>
 
                   {role === "delegate" ? (
-                    <p className="mt-6 text-center text-[13px] text-muted">First time here? Your login is created automatically when you <a className="font-semibold text-teal hover:underline" href="https://rsm-website-peach.vercel.app/paflar-2027/register" target="_blank" rel="noreferrer">register for PAFLAR 2027</a>.</p>
+                    <p className="mt-6 text-center text-[13px] text-muted">First time here? Your login is created automatically when you <a className="font-semibold text-teal hover:underline" href="https://rheumatologysociety.org/paflar-2027/register" target="_blank" rel="noreferrer">register for PAFLAR 2027</a>.</p>
                   ) : (
                     <p className="mt-6 text-center text-[13px] text-muted">Staff accounts are invited by a Super admin. Two-step verification is required for every sign-in.</p>
                   )}

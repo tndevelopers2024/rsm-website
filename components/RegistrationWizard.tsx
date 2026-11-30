@@ -573,7 +573,7 @@ export function RegistrationWizard() {
                     )}
                     <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                       <button onClick={() => setPayOpen(false)} className="btn btn-outline flex-1 justify-center">Close</button>
-                      <a href={result.link} className="btn btn-teal flex-1 justify-center">Open my participant area <ExternalLink className="h-4 w-4" /></a>
+                      <a href={result.link ? result.link.replace(/^http:\/\/localhost:\d+/, "https://app.rheumatologysociety.org") : "https://app.rheumatologysociety.org/#/login"} className="btn btn-teal flex-1 justify-center">Open my participant area <ExternalLink className="h-4 w-4" /></a>
                     </div>
                   </div>
                 </div>

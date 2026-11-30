@@ -55,10 +55,11 @@ function confirmationEmail(p: { id: string; title: string; first: string; last: 
   const total = p.usd ? `USD ${p.usd} (${mur(p.amount)})` : mur(p.amount);
   const subject = `Registration confirmed · 7th PAFLAR Congress, Mauritius · ${p.id}`;
   const row = (k: string, v: string) => `<tr><td style="padding:8px 0;color:#607286;font-size:13px;width:150px;vertical-align:top">${k}</td><td style="padding:8px 0;color:#0f2a44;font-size:14px;font-weight:600">${v}</td></tr>`;
+  const logoUrl = "https://rheumatologysociety.org/brand/rsm-logo-full.png";
   const html = `<!doctype html><html><body style="margin:0;background:#f3f7f9;font-family:Helvetica,Arial,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f7f9;padding:28px 12px"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #e3eaef">
-<tr><td style="padding:26px 32px 18px"><img src="${origin}/rsm-logo-full.png" alt="Rheumatology Society, Mauritius" height="46" style="display:block;height:46px"></td></tr>
+<tr><td style="padding:26px 32px 18px"><img src="${logoUrl}" alt="Rheumatology Society, Mauritius" height="46" style="display:block;height:46px;max-height:46px;width:auto;border:0;"></td></tr>
 <tr><td style="height:5px;line-height:5px;font-size:0;background:linear-gradient(90deg,#e42320 0 25%,#142d46 25% 50%,#f6c400 50% 75%,#5bb431 75%)">&nbsp;</td></tr>
 <tr><td style="background:#0b2034;padding:30px 32px;color:#ffffff">
 <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c7a65a">7th PAFLAR Congress · Mauritius · 7–9 May 2027</div>
@@ -220,7 +221,8 @@ async function register(req: Request) {
     status: "paid", passwordHash, attendance: {}, notes: "",
   });
 
-  const origin = new URL(req.url).origin;
+  const envPortal = process.env.PUBLIC_PORTAL_URL || process.env.NEXT_PUBLIC_PORTAL_URL;
+  const origin = (envPortal || "https://app.rheumatologysociety.org").replace(/\/$/, "");
   // Magic link carries just the ID + email (no sensitive data) signed with HMAC
   const token  = makeToken({ id: reg.id, email: reg.email, first: reg.first, last: reg.last });
   const link   = `${origin}/#/login?t=${encodeURIComponent(token)}`;
