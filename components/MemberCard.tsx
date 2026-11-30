@@ -25,7 +25,7 @@ export function MemberCard({ m, compact }: { m: Member; i?: number; compact?: bo
         <div className="font-cond text-[10.5px] uppercase tracking-[0.14em] text-teal sm:text-[12px] sm:tracking-[0.2em]">{m.role}</div>
         <h3 className="mt-1 font-display text-[14.5px] font-semibold leading-snug text-navy sm:mt-1.5 sm:text-[17px]">{m.name}</h3>
         <p className="mt-1 text-[12.5px] leading-snug text-ink/75 sm:text-[14px]">{m.title}</p>
-        <p className="mt-auto flex items-start gap-1.5 pt-2.5 text-[12px] leading-snug text-muted sm:pt-3 sm:text-[13px]"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal" />{m.place}</p>
+        {m.place && <p className="mt-auto flex items-start gap-1.5 pt-2.5 text-[12px] leading-snug text-muted sm:pt-3 sm:text-[13px]"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal" />{m.place}</p>}
       </div>
     </div>
   );

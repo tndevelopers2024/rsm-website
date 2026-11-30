@@ -204,7 +204,7 @@ export const conferences = [
   { code: "Global Task Force", name: "Global Task Force", region: "International" },
 ];
 
-export type Member = { name: string; role: string; title: string; place: string; officer?: boolean; photo?: string };
+export type Member = { name: string; role: string; title: string; place?: string; officer?: boolean; photo?: string };
 export const committee: Member[] = [
   { role: "President", name: "Dr Ouma Devi Koussougbo", title: "Consultant Rheumatologist", place: "Victoria Hospital", officer: true, photo: "/images/team/ouma-koussougbo.jpg" },
   { role: "Vice President", name: "Dr Anupa Roshni Ramjutun Karooa", title: "Consultant Rheumatologist", place: "Victoria Hospital", officer: true },
@@ -213,6 +213,7 @@ export const committee: Member[] = [
   { role: "Treasurer", name: "Dr Meetranand Thakoor", title: "Consultant Rheumatologist", place: "Sir Seewoosagur Ramgoolam National Hospital", officer: true },
   { role: "Vice Treasurer", name: "Dr Aroona Mudhu", title: "Consultant in Physical Medicine", place: "Sir Seewoosagur Ramgoolam National Hospital", officer: true, photo: "/images/team/aroona-mudhu.jpg" },
   { role: "Executive Member", name: "Dr Nazeerah Dowlut", title: "Consultant-in-Charge, Rheumatology", place: "Jawaharlal Nehru Hospital", officer: true },
+  { role: "Strategic Advisor", name: "T. Jayakrishnan", title: "Institutional Development, International Relations & Sponsorships", officer: true, photo: "/images/team/t-jayakrishnan.jpg" },
   { role: "Auditor", name: "Dr Manishrai Sookha", title: "Consultant Rheumatologist", place: "Sir Anerood Jugnauth Hospital", officer: true },
   { role: "Member", name: "Dr Helene Bhoyroo Petit", title: "Consultant Rheumatologist", place: "Private Practice" },
   { role: "Member", name: "Dr Veeraj Ramgoolam", title: "Consultant Rheumatologist", place: "Private Practice" },
