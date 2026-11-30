@@ -193,11 +193,15 @@ export const journeyLong = [
 ];
 
 export const conferences = [
-  { code: "AFLAR / PAFLAR", name: "African League of Associations for Rheumatology", region: "Africa" },
+  { code: "AFLAR", name: "African League of Associations for Rheumatology", region: "Africa" },
+  { code: "PAFLAR", name: "Paediatric Society of the African League Against Rheumatism", region: "Africa" },
   { code: "IRACON", name: "Indian Rheumatology Association", region: "India" },
   { code: "EULAR", name: "European Alliance of Associations for Rheumatology", region: "Europe" },
   { code: "ACR", name: "American College of Rheumatology", region: "United States" },
   { code: "SFR", name: "Société Française de Rhumatologie", region: "France" },
+  { code: "SOFREMIP", name: "Société Francophone pour la Rhumatologie et les Maladies Inflammatoires en Pédiatrie", region: "Francophone" },
+  { code: "JIR", name: "Juvenile Inflammatory Rheumatism network", region: "International" },
+  { code: "Global Task Force", name: "Global Task Force", region: "International" },
 ];
 
 export type Member = { name: string; role: string; title: string; place: string; officer?: boolean; photo?: string };
@@ -519,7 +523,6 @@ export const aflarPhotos: Photo[] = [
   { src: "/images/aflar2019/a07.jpg", w: 1800, h: 1201, caption: "Delegates at the welcome evening · AFLAR 2019", cat: "AFLAR 2019" },
   { src: "/images/aflar2019/a08.jpg", w: 1800, h: 1201, caption: "Plenary lecture · AFLAR 2019", cat: "AFLAR 2019" },
   { src: "/images/aflar2019/a09.jpg", w: 1800, h: 1201, caption: "Scientific session in the ballroom · AFLAR 2019", cat: "AFLAR 2019" },
-  { src: "/images/aflar2019/a10.jpg", w: 1800, h: 1201, caption: "Delegates following a lecture · AFLAR 2019", cat: "AFLAR 2019" },
   { src: "/images/aflar2019/a11.jpg", w: 1800, h: 1201, caption: "A full ballroom for the scientific programme · AFLAR 2019", cat: "AFLAR 2019" },
   { src: "/images/aflar2019/a12.jpg", w: 1800, h: 1201, caption: "Question from the floor · AFLAR 2019", cat: "AFLAR 2019" },
   { src: "/images/aflar2019/a13.jpg", w: 1800, h: 1201, caption: "Plenary lecture · AFLAR 2019", cat: "AFLAR 2019" },

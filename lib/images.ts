@@ -8,7 +8,7 @@ export const img = {
   // heroJoint is the only illustrated (AI) artwork kept: home banner "Science" slide only.
   // Every other hero key points to a real photograph from the Society's events.
   heroJoint: "/images/hero/hero-joint.jpg",
-  heroTeam: "/images/aflar2019/a10.jpg",
+  heroTeam: "/images/aflar2019/a17.jpg",
   heroPanel: "/images/aflar2019/a09.jpg",
   heroSea: "/images/aflar2019/a05.jpg",
   intlFaculty: "/images/aflar2019/a02.jpg",

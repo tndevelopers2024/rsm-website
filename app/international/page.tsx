@@ -29,7 +29,7 @@ function InternationalPage() {
                 <Reveal key={c.code} delay={i * 0.08} className="rounded-2xl bg-white/[.05] p-7 ring-1 ring-white/10">
                   <div className="font-cond text-[12px] uppercase tracking-[0.2em] text-gold">{c.region}</div>
                   <div className="mt-2 font-display text-3xl font-bold">{c.code}</div>
-                  <p className="mt-1 text-[14.5px] text-white/60">{c.name}</p>
+                  {c.name !== c.code && <p className="mt-1 text-[14.5px] text-white/60">{c.name}</p>}
                 </Reveal>
               ))}
             </div>
@@ -40,7 +40,7 @@ function InternationalPage() {
             <CircleText text="INTERNATIONAL · COLLABORATION · EXCHANGE · " className="absolute -left-6 -top-6" size={200} />
           </Reveal>
         </div>
-        <Marquee items={["AFLAR / PAFLAR", "IRACON", "EULAR", "ACR", "SFR", "AFLAR 2019", "PAFLAR 2027"]} className="mt-24 border-y border-white/10 py-7 text-white/80" />
+        <Marquee items={["AFLAR", "PAFLAR", "IRACON", "EULAR", "ACR", "SFR", "SOFREMIP", "JIR", "Global Task Force"]} className="mt-24 border-y border-white/10 py-7 text-white/80" />
       </section>
 
       <section className="py-28 md:py-36">

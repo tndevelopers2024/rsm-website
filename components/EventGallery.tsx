@@ -9,14 +9,14 @@ import { Lightbox } from "./Lightbox";
 
 /** Bento gallery of AFLAR 2019 photos (same venue as PAFLAR 2027) with lightbox. */
 const layout = [
-  { i: 10, c: "col-span-2 row-span-2" },
+  { i: 9, c: "col-span-2 row-span-2" },
   { i: 0, c: "" },
-  { i: 14, c: "" },
-  { i: 25, c: "col-span-2" },
+  { i: 13, c: "" },
+  { i: 24, c: "col-span-2" },
   { i: 4, c: "" },
-  { i: 21, c: "" },
+  { i: 20, c: "" },
   { i: 7, c: "" },
-  { i: 27, c: "" },
+  { i: 26, c: "" },
 ];
 
 export function EventGallery({ className }: { className?: string }) {
