@@ -157,11 +157,22 @@ async function sendMail(to: string, mail: { subject: string; html: string; text:
 }
 
 /* ── CORS ────────────────────────────────────────────────────────────────── */
-const ALLOWED = [/^https:\/\/rsm-website[a-z0-9-]*\.vercel\.app$/, /^https:\/\/([a-z0-9-]+\.)?rheumatologysociety\.(org|mu|com)$/, /^http:\/\/localhost(:\d+)?$/];
+const ALLOWED = [
+  /^https?:\/\/rsm-website[a-z0-9-]*\.vercel\.app$/,
+  /^https?:\/\/([a-z0-9-]+\.)?rheumatologysociety\.(org|mu|com)$/,
+  /^https?:\/\/localhost(:\d+)?$/,
+  /^http:\/\/127\.0\.0\.1(:\d+)?$/
+];
 function cors(req: Request) {
   const o = req.headers.get("origin") || "";
-  const ok = ALLOWED.some((r) => r.test(o));
-  return { "Access-Control-Allow-Origin": ok ? o : "null", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", Vary: "Origin" };
+  const ok = !o || ALLOWED.some((r) => r.test(o));
+  return {
+    "Access-Control-Allow-Origin": ok ? (o || "*") : "*",
+    "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
 }
 const json = (req: Request, body: unknown, status = 200) => Response.json(body, { status, headers: cors(req) });
 

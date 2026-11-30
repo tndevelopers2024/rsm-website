@@ -32,8 +32,17 @@ import handler from "./api/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Static files are in ./dist (the Vite build output uploaded alongside this server)
-const STATIC_DIR = path.join(__dirname, "dist");
+// In production, server is at dist-server/server.js and static files are at dist/ or ../dist/
+const resolveStaticDir = () => {
+  const p1 = path.resolve(process.cwd(), "dist");
+  if (fs.existsSync(p1)) return p1;
+  const p2 = path.resolve(__dirname, "../dist");
+  if (fs.existsSync(p2)) return p2;
+  const p3 = path.resolve(__dirname, "dist");
+  return p3;
+};
+
+const STATIC_DIR = resolveStaticDir();
 
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -70,7 +79,7 @@ const server = http.createServer(async (req, res) => {
     const webReq = new Request(`http://localhost:${PORT}${req.url}`, {
       method: req.method ?? "GET",
       headers: req.headers as HeadersInit,
-      body: req.method !== "GET" && req.method !== "HEAD" ? body : undefined,
+      body: req.method !== "GET" && req.method !== "HEAD" && req.method !== "OPTIONS" ? body : undefined,
     });
 
     try {
