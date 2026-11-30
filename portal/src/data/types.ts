@@ -31,6 +31,7 @@ export interface Registration {
   attendance: Partial<Record<DayKey, string>>;
   certificateIssued?: string;
   notes: string;
+  twofa?: boolean;
 }
 
 export type AbstractStatus = "Submitted" | "Under review" | "Accepted" | "Revisions requested" | "Rejected";

@@ -550,7 +550,13 @@ export function RegistrationWizard() {
                   </div>
                   <div className="px-8 py-7">
                     {result.emailSent ? (
-                      <div className="flex items-start gap-3 rounded-2xl bg-aqua px-4 py-3.5 text-[14px] text-teal"><Mail className="mt-0.5 h-4 w-4 shrink-0" /> We&apos;ve emailed your receipt, password and sign-in link to <b className="font-semibold">{form.email}</b>. Please check your inbox (and spam folder).</div>
+                      <div className="flex items-start gap-3 rounded-2xl bg-aqua px-4 py-3.5 text-left text-[14px] leading-relaxed text-teal">
+                        <Mail className="mt-1 h-4 w-4 shrink-0" />
+                        <span className="flex-1 break-words">
+                          We&apos;ve emailed your receipt, password and sign-in link to{" "}
+                          <b className="font-semibold text-navy">{form.email}</b>. Please check your inbox (and spam folder).
+                        </span>
+                      </div>
                     ) : (
                       <>
                         <div className="flex items-start gap-3 rounded-2xl bg-gold-soft px-4 py-3.5 text-[13.5px] text-[#6b5418]"><Info className="mt-0.5 h-4 w-4 shrink-0" /> Demo mode: the email service isn&apos;t switched on yet, so here is exactly what {form.email} will receive.</div>

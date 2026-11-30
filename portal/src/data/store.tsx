@@ -32,7 +32,7 @@ export function toRegistration(p: Partial<Registration>): Registration {
     id: p.id!, title: p.title ?? "Dr", first: p.first ?? "", last: p.last ?? "", email: p.email ?? "", phone: p.phone ?? "", country: p.country ?? "", city: p.city ?? "",
     type: p.type ?? "intl", category: (p.category ?? "International delegate") as Registration["category"], days: p.days ?? ["fri", "sat", "sun"], amount: p.amount ?? 0, usd: p.usd,
     earlyBird: true, status: "paid", method: "Card · SBM secure payment", txn: p.txn, paidAt: p.paidAt, registeredAt: p.registeredAt ?? new Date().toISOString(),
-    workplace: p.workplace ?? "", mcr: p.mcr ?? "", speciality: "", dietary: p.dietary ?? "None", hotel: !!p.hotel, source: "Website (live)", attendance: {}, notes: "",
+    workplace: p.workplace ?? "", mcr: p.mcr ?? "", speciality: "", dietary: p.dietary ?? "None", hotel: !!p.hotel, source: "Website (live)", attendance: {}, notes: "", twofa: !!p.twofa,
   };
 }
 function mergeLive(db: DB): DB {
@@ -110,7 +110,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     ...db, session, toast, notify,
     signIn: (s) => { setSession(s); if (s) setDb((d) => ({ ...d, audit: [{ id: nid("A"), at: new Date().toISOString(), actor: s.name, role: s.role === "admin" ? s.title : "Participant", action: s.role === "admin" ? "Signed in (2FA verified)" : "Signed in", target: s.role === "admin" ? "Admin console" : "Participant portal", ip: "197.224.18.42" }, ...d.audit] })); },
     signOut: () => setSession(null),
-    updateReg: (id, patch, why) => setDb((d) => ({ ...d, regs: d.regs.map((x) => (x.id === id ? { ...x, ...patch } : x)), audit: [audit(why, id), ...d.audit] })),
+    updateReg: (id, patch, why) => {
+      setDb((d) => ({ ...d, regs: d.regs.map((x) => (x.id === id ? { ...x, ...patch } : x)), audit: [audit(why, id), ...d.audit] }));
+      fetch("/api/registration", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, patch })
+      }).catch(() => {});
+    },
     checkIn: (id, day) => {
       const reg = db.regs.find((x) => x.id === id.trim().toUpperCase());
       if (!reg) return { ok: false, msg: "No registration found for this badge" };
@@ -152,7 +159,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return { ...d, regs, audit: [audit("Loaded event-day demo check-ins", "Fri–Sun"), ...d.audit] };
     }),
     reset: () => { const f = mergeLive(fresh()); setDb(f); notify("Demo data reset"); },
-    addLive: (r) => setDb((d) => (d.regs.some((x) => x.id === r.id) ? d : mergeLive(d))),
+    addLive: (r) => setDb((d) => (d.regs.some((x) => x.id === r.id) ? { ...d, regs: d.regs.map((x) => x.id === r.id ? r : x) } : { ...d, regs: [r, ...d.regs] })),
   }), [db, session, toast, notify, audit]);
 
   return <C.Provider value={value}>{children}</C.Provider>;

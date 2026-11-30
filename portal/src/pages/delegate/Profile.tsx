@@ -12,7 +12,7 @@ export default function DelegateProfile() {
   const me = useMe();
   const { updateReg, notify } = useStore();
   const [f, setF] = useState({ phone: me.phone, dietary: me.dietary, workplace: me.workplace });
-  const [prefs, setPrefs] = useState({ email: true, whatsapp: true, twofa: false });
+  const [prefs, setPrefs] = useState({ email: true, whatsapp: true, twofa: !!me.twofa });
   const dirty = f.phone !== me.phone || f.dietary !== me.dietary || f.workplace !== me.workplace;
   return (
     <div className="space-y-6">
@@ -45,7 +45,22 @@ export default function DelegateProfile() {
           </div>
           <div className="card p-6">
             <div className="flex items-center gap-2 font-semibold text-navy"><ShieldCheck className="h-4 w-4 text-teal" /> Security</div>
-            <div className="mt-4 flex items-center justify-between gap-4"><div><div className="text-sm font-semibold text-navy">Two-step verification</div><div className="text-xs text-muted">Code by email at each sign-in</div></div><Toggle on={prefs.twofa} onChange={() => setPrefs({ ...prefs, twofa: !prefs.twofa })} label="Two-step verification" /></div>
+            <div className="mt-4 flex items-center justify-between gap-4">
+              <div>
+                <div className="text-sm font-semibold text-navy">Two-step verification</div>
+                <div className="text-xs text-muted">Require OTP code at sign-in</div>
+              </div>
+              <Toggle
+                on={prefs.twofa}
+                onChange={() => {
+                  const val = !prefs.twofa;
+                  setPrefs({ ...prefs, twofa: val });
+                  updateReg(me.id, { twofa: val }, `Participant ${val ? "enabled" : "disabled"} 2FA`);
+                  notify(val ? "Two-step verification enabled" : "Two-step verification disabled");
+                }}
+                label="Two-step verification"
+              />
+            </div>
             <button onClick={() => notify("Password reset link sent to your email")} className="btn btn-ghost btn-sm mt-5 w-full"><KeyRound className="h-3.5 w-3.5" /> Change password</button>
             <div className="mt-5 text-xs font-semibold uppercase tracking-wide text-muted">Active sessions</div>
             <ul className="mt-2 space-y-2 text-[13px]">

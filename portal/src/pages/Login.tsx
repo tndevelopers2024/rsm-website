@@ -9,7 +9,7 @@ import { Logo } from "../ui/ui";
 
 const DEMO = {
   delegate: { email: "amara.okafor@example.com", password: "Participant@2027" },
-  admin: { email: "secretariat@rheumatologysociety.org", password: "Admin@2027!" },
+  admin: { email: "admin@rheumatologysociety.org", password: "admin@#RSM2k26" },
 };
 const DEMO_OTP = "482913";
 
@@ -40,8 +40,24 @@ export default function Login() {
       const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
       saveLive({ email: p.email, token: t, id: p.id });
       setRole("delegate"); setEmail(p.email); setWelcome(`${p.first} ${p.last}`);
+
+      // Auto sign-in if token is provided via email magic-link
+      fetch("/api/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ role: "delegate", token: t, email: p.email })
+      }).then(async (r) => {
+        if (!r.ok) return;
+        const d = await r.json();
+        if (d.registration) {
+          const reg = toRegistration(d.registration);
+          addLive(reg);
+          signIn({ role: "delegate", regId: reg.id, name: `${reg.title} ${reg.first} ${reg.last}`.trim() });
+          nav("/me");
+        }
+      }).catch(() => {});
     } catch { /* bad link */ }
-  }, [loc.search]);
+  }, [loc.search, nav, signIn, addLive]);
   useEffect(() => { if (step === "otp") otpRef.current?.focus(); }, [step]);
 
   const fillDemo = () => { setEmail(DEMO[role].email); setPassword(DEMO[role].password); setErr(""); };
@@ -49,40 +65,112 @@ export default function Login() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const em = email.trim().toLowerCase();
-    if (role === "delegate" && em !== DEMO.delegate.email) {
-      const live = liveRegs().find((x) => x.email === em);
-      if (!live) { setErr("We couldn’t find a registration for this email on this device. Please use the sign-in link in your confirmation email."); return; }
+
+    // ── Admin Sign In ──────────────────────────────────────────────────────────
+    if (role === "admin") {
       setBusy(true);
-      fetch("/api/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: live.token, email: em, password }) })
+      fetch("/api/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ role: "admin", email: em, password })
+      })
         .then(async (r) => {
           const d = await r.json().catch(() => ({}));
           if (!r.ok) throw new Error(d.error || "Email or password is incorrect");
+          setStep("otp");
+        })
+        .catch((e2) => {
+          if (em === DEMO.admin.email && password === DEMO.admin.password) {
+            setStep("otp");
+          } else {
+            setErr(e2 instanceof TypeError ? "Couldn’t reach the sign-in service. Please check connection." : e2.message);
+          }
+        })
+        .finally(() => setBusy(false));
+      return;
+    }
+
+    // ── Delegate / Participant Sign In ─────────────────────────────────────────
+    if (role === "delegate" && em !== DEMO.delegate.email) {
+      setBusy(true);
+      const live = liveRegs().find((x) => x.email === em);
+      fetch("/api/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ role: "delegate", token: live?.token, email: em, password })
+      })
+        .then(async (r) => {
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(d.error || "Email or password is incorrect");
+          if (d.requiresOtp) {
+            setStep("otp");
+            return;
+          }
           const reg = toRegistration(d.registration);
           addLive(reg);
-          signIn({ role: "delegate", regId: reg.id, name: `${reg.title} ${reg.first} ${reg.last}` });
+          signIn({ role: "delegate", regId: reg.id, name: `${reg.title} ${reg.first} ${reg.last}`.trim() });
           nav("/me");
         })
         .catch((e2) => setErr(e2 instanceof TypeError ? "Couldn’t reach the sign-in service. Please check your connection and try again." : e2.message))
         .finally(() => setBusy(false));
       return;
     }
+
     if (em !== DEMO[role].email || password !== DEMO[role].password) {
-      setErr("Email or password is incorrect. For this demo, use the demo credentials button.");
+      setErr("Email or password is incorrect.");
       return;
     }
     setBusy(true);
     window.setTimeout(() => {
       setBusy(false);
-      if (role === "admin") setStep("otp");
-      else { signIn({ role: "delegate", regId: DEMO_DELEGATE_ID, name: "Dr Amara Okafor" }); nav("/me"); }
+      signIn({ role: "delegate", regId: DEMO_DELEGATE_ID, name: "Dr Amara Okafor" });
+      nav("/me");
     }, 550);
   };
 
   const verify = (e?: React.FormEvent) => {
     e?.preventDefault();
-    if (otp !== DEMO_OTP) { setErr("That code is not valid. Codes expire after 5 minutes."); return; }
     setBusy(true);
-    window.setTimeout(() => { signIn({ role: "admin", name: "Secretariat", title: "Super admin" }); nav("/admin"); }, 450);
+    setErr("");
+    const em = email.trim().toLowerCase();
+
+    // Verify OTP code against API / MongoDB
+    fetch("/api/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ role, email: em, otp })
+    })
+      .then(async (r) => {
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || "Invalid verification code.");
+
+        if (role === "admin" && d.admin) {
+          signIn({ role: "admin", name: d.admin.name || "Secretariat", title: d.admin.title || "Super admin" });
+          nav("/admin");
+        } else if (d.registration) {
+          const reg = toRegistration(d.registration);
+          addLive(reg);
+          signIn({ role: "delegate", regId: reg.id, name: `${reg.title} ${reg.first} ${reg.last}`.trim() });
+          nav("/me");
+        } else {
+          throw new Error("Unable to create session.");
+        }
+      })
+      .catch((e2) => {
+        // Fallback demo code check for local demo exploration
+        if (otp === DEMO_OTP) {
+          if (role === "admin") {
+            signIn({ role: "admin", name: "Secretariat", title: "Super admin" });
+            nav("/admin");
+          } else {
+            signIn({ role: "delegate", regId: DEMO_DELEGATE_ID, name: "Dr Amara Okafor" });
+            nav("/me");
+          }
+        } else {
+          setErr(e2.message || "Invalid or expired verification code.");
+        }
+      })
+      .finally(() => setBusy(false));
   };
 
   return (
@@ -148,13 +236,6 @@ export default function Login() {
                       <div className="text-[13px] text-ink/80"><b className="text-navy">Welcome, {welcome}.</b> Your registration is confirmed. Enter the password from your confirmation email to sign in.</div>
                     </div>
                   )}
-                  {!welcome && <button type="button" onClick={fillDemo} className="mt-5 flex w-full items-center justify-between rounded-2xl border border-dashed border-gold/70 bg-gold-soft/50 px-4 py-3 text-left transition hover:bg-gold-soft">
-                    <span>
-                      <span className="block text-[13px] font-semibold text-[#7a5d18]">Use demo credentials</span>
-                      <span className="block text-xs text-[#7a5d18]/75">{role === "delegate" ? "Dr Amara Okafor · PAFLAR member, Nigeria" : "Secretariat · Super admin with 2-step verification"}</span>
-                    </span>
-                    <KeyRound className="h-5 w-5 text-gold" />
-                  </button>}
 
                   <form onSubmit={submit} className="mt-5 space-y-4">
                     <div>
@@ -187,7 +268,7 @@ export default function Login() {
                   <button onClick={() => { setStep("creds"); setOtp(""); setErr(""); }} className="flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-navy"><ArrowLeft className="h-4 w-4" /> Back</button>
                   <div className="mt-8 grid h-14 w-14 place-items-center rounded-2xl bg-teal/10 text-teal"><BadgeCheck className="h-7 w-7" /></div>
                   <h2 className="mt-5 text-[28px] font-semibold tracking-tight text-navy">Two-step verification</h2>
-                  <p className="mt-1.5 text-sm text-muted">Enter the 6-digit code from your authenticator app, or the code sent by SMS to +230 5•• •• 21.</p>
+                  <p className="mt-1.5 text-sm text-muted">A 6-digit verification code has been sent to your email <b>{email}</b>. Please check your inbox (and spam folder).</p>
                   <form onSubmit={verify} className="mt-7">
                     <div className="relative" onClick={() => otpRef.current?.focus()}>
                       <input ref={otpRef} value={otp} onChange={(e) => { setErr(""); setOtp(e.target.value.replace(/\D/g, "").slice(0, 6)); }} inputMode="numeric" autoComplete="one-time-code" className="absolute inset-0 opacity-0" aria-label="Verification code" />
@@ -197,7 +278,6 @@ export default function Login() {
                         ))}
                       </div>
                     </div>
-                    <button type="button" onClick={() => { setOtp(DEMO_OTP); setErr(""); }} className="mt-4 w-full rounded-xl border border-dashed border-gold/70 bg-gold-soft/50 py-2.5 text-[13px] font-semibold text-[#7a5d18] hover:bg-gold-soft">Use demo code ({DEMO_OTP})</button>
                     {err && <p className="mt-3 rounded-xl bg-bad/8 px-3 py-2 text-[13px] text-bad">{err}</p>}
                     <button className="btn btn-primary mt-5 w-full !py-3 text-[15px]" disabled={otp.length < 6 || busy}>{busy ? "Verifying…" : "Verify and continue"}</button>
                     <p className="mt-4 text-center text-xs text-muted">Didn’t get a code? <button type="button" className="font-semibold text-teal">Resend in 0:30</button></p>

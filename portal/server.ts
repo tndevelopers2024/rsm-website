@@ -5,10 +5,29 @@
  * Run (after build):  node dist-server/server.js
  * Or set this as the entry point in Hostinger hPanel → Node.js.
  */
+import { readFileSync } from "node:fs";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
+// Load .env file manually so it works with both `tsx watch` and compiled `node`
+try {
+  const envFile = path.resolve(process.cwd(), ".env");
+  if (fs.existsSync(envFile)) {
+    const lines = readFileSync(envFile, "utf8").split("\n");
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const eq = trimmed.indexOf("=");
+      if (eq < 0) continue;
+      const key = trimmed.slice(0, eq).trim();
+      const val = trimmed.slice(eq + 1).trim().replace(/^["']|["']$/g, "");
+      process.env[key] = val; // overwrite to ensure updated values take effect immediately
+    }
+  }
+} catch { /* no .env file — env vars must be set externally (production) */ }
+
 import handler from "./api/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -34,7 +53,7 @@ const MIME: Record<string, string> = {
   ".txt":  "text/plain",
 };
 
-const PORT = Number(process.env.PORT || 3000);
+const PORT = Number(process.env.PORT || 3001);
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", `http://localhost:${PORT}`);
@@ -82,10 +101,24 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { "Content-Type": MIME[ext] ?? "application/octet-stream" });
     fs.createReadStream(filePath).pipe(res);
   } else {
-    // SPA fallback — always serve index.html for unknown paths (HashRouter)
+    // SPA fallback — serve index.html if it exists, otherwise show helpful message in dev
     const index = path.join(STATIC_DIR, "index.html");
-    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    fs.createReadStream(index).pipe(res);
+    if (fs.existsSync(index)) {
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      fs.createReadStream(index).pipe(res);
+    } else {
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end(`
+        <!DOCTYPE html>
+        <html>
+          <body style="font-family:sans-serif;padding:32px;line-height:1.6;color:#1e293b;background:#f8fafc">
+            <h2 style="color:#0f172a">RSM API Server Running (Port ${PORT})</h2>
+            <p>API endpoints are active and ready at <code>/api/*</code>.</p>
+            <p style="color:#64748b">In development, frontend runs separately via Vite on <code>http://localhost:5173</code>.</p>
+          </body>
+        </html>
+      `);
+    }
   }
 });
 

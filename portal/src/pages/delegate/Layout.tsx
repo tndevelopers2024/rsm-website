@@ -13,10 +13,39 @@ const links = [
   { to: "/me/profile", label: "Profile", icon: UserRound },
 ];
 
-export function useMe() {
+export function useMe(): Registration {
   const { session, regs } = useStore();
   const id = session?.role === "delegate" ? session.regId : "";
-  return regs.find((r) => r.id === id)!;
+  const found = regs.find((r) => r.id === id);
+  if (found) return found;
+
+  // Fallback to local session details if not yet merged in regs
+  return {
+    id: id || "RSM27-0000",
+    title: "",
+    first: session?.role === "delegate" ? session.name.split(" ")[0] || "Participant" : "Participant",
+    last: session?.role === "delegate" ? session.name.split(" ").slice(1).join(" ") : "",
+    email: "",
+    phone: "",
+    country: "Mauritius",
+    city: "Port Louis",
+    type: "mu",
+    category: "Mauritian resident",
+    days: ["fri", "sat", "sun"],
+    amount: 12000,
+    earlyBird: true,
+    status: "paid",
+    method: "Online registration",
+    registeredAt: new Date().toISOString(),
+    workplace: "",
+    mcr: "",
+    speciality: "",
+    dietary: "None",
+    hotel: false,
+    source: "Portal",
+    attendance: {},
+    notes: ""
+  };
 }
 
 export default function DelegateLayout() {
