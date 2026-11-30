@@ -359,14 +359,14 @@ export default function Home() {
             <Reveal delay={0.2}><p>From regional African partnerships to international scientific exchange, the Society believes that progress in rheumatology is strongest when expertise is shared.</p></Reveal>
           </div>
         </div>
-        <Marquee items={["AFLAR / PAFLAR", "IRACON", "EULAR", "ACR", "Société Française de Rhumatologie", "PAFLAR 2027"]} className="mt-20 border-y border-white/10 py-8 text-white/85" />
+        <Marquee items={["AFLAR", "PAFLAR", "IRACON", "EULAR", "ACR", "Société Française de Rhumatologie", "SOFREMIP", "JIR", "Global Task Force"]} className="mt-20 border-y border-white/10 py-8 text-white/85" />
         <div className="wrap mt-16"><Reveal><div className="mb-5 font-cond text-[13px] uppercase tracking-[0.2em] text-gold">Our international engagement includes</div></Reveal></div>
-        <div className="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {conferences.map((c, i) => (
             <Reveal key={c.code} delay={i * 0.08} className="rounded-2xl bg-white/[.05] p-7 ring-1 ring-white/10 transition hover:bg-white/[.09]">
               <div className="font-cond text-[13px] uppercase tracking-[0.2em] text-gold">{c.region}</div>
               <div className="mt-3 font-display text-[clamp(1.4rem,2vw,1.8rem)] font-bold tracking-tight">{c.code}</div>
-              <p className="mt-2 text-[14.5px] text-white/60">{c.name}</p>
+              {c.name !== c.code && <p className="mt-2 text-[14.5px] text-white/60">{c.name}</p>}
             </Reveal>
           ))}
         </div>

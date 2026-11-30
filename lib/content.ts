@@ -154,50 +154,54 @@ export const milestones: Milestone[] = [
 ];
 
 export const initiatives = [
-  {
-    key: "registries",
-    title: "Disease registries",
-    text: "Develop registries for rheumatological diseases to support better understanding of local disease patterns, subject to governance and data protection requirements.",
-    image: "dna" as const,
-  },
-  {
-    key: "research",
-    title: "Scientific research",
-    text: "Encourage rheumatology research and scientific collaboration.",
-    image: "microscope" as const,
-  },
-  {
-    key: "guidelines",
-    title: "Local clinical guidelines",
-    text: "Support development and publication of locally relevant clinical guidelines through the Society's medical leadership.",
-    image: "doctorReading" as const,
-  },
-  {
-    key: "awareness",
-    title: "Awareness and advocacy",
-    text: "Promote public awareness of rheumatic diseases and support patient advocacy initiatives.",
-    image: "holdingHands" as const,
-  },
-  {
-    key: "international",
-    title: "International collaboration",
-    text: "Strengthen international engagement, knowledge exchange and institutional visibility.",
-    image: "audience" as const,
-  },
-  {
-    key: "coe",
-    title: "Centre of Excellence",
-    text: "Explore the long-term establishment of a Centre of Excellence in Rheumatology in Mauritius, subject to feasibility and approvals.",
-    image: "hospital" as const,
-  },
+  { key: "registries", title: "Disease Registries", text: "Developing disease registries to improve understanding of local rheumatic disease patterns and support future research, subject to appropriate governance and data protection requirements.", image: "dna" as const },
+  { key: "research", title: "Scientific Research", text: "Encouraging collaborative research and scientific publications that contribute to evidence-based rheumatology practice.", image: "microscope" as const },
+  { key: "guidelines", title: "Locally Relevant Clinical Guidelines", text: "Supporting the development of clinical guidelines that reflect local healthcare needs and clinical realities.", image: "doctorReading" as const },
+  { key: "awareness", title: "Awareness and Patient Advocacy", text: "Expanding awareness initiatives and supporting efforts that help patients better understand their conditions and treatment options.", image: "holdingHands" as const },
+  { key: "international", title: "International Collaboration", text: "Strengthening relationships with regional and international medical communities to encourage knowledge exchange and professional development.", image: "audience" as const },
+  { key: "coe", title: "A Centre of Excellence in Rheumatology", text: "Exploring the long-term vision of establishing a Centre of Excellence in Mauritius, subject to feasibility, governance and the necessary approvals.", image: "hospital" as const },
+];
+
+/* Detailed milestones for the About page journey (content writer copy). */
+export const journeyLong = [
+  { year: "2015", title: "Establishing a Foundation for Rheumatology.", text: [
+    "The Rheumatology Society, Mauritius was established in July 2015 with the aim of strengthening rheumatology as a medical speciality in the country. The Society brought together medical professionals with a shared interest in improving clinical practice, encouraging scientific learning and raising awareness of rheumatic diseases.",
+    "Its establishment provided a platform for professional collaboration and laid the foundation for wider engagement with regional and international rheumatology communities.",
+  ] },
+  { year: "2017", title: "Bringing Rheumatic Diseases into Public Conversation.", text: [
+    "Recognising that better patient outcomes begin with greater awareness, RSM participated in a World Arthritis Day awareness campaign on 12 October 2017.",
+    "Organised in collaboration with the Association of Rheumatology Concern (ARC) and the Chinese Universities Graduate Union, the campaign took place at the Municipality of Quatre Bornes. The initiative helped bring attention to rheumatic diseases beyond clinical settings and highlighted the importance of public understanding, awareness and early recognition.",
+  ] },
+  { year: "2019", title: "Mauritius Helps Unite African Rheumatology.", highlight: true, text: [
+    "The 9th African League of Associations for Rheumatology (AFLAR) Conference, held in Mauritius from 6\u20138 September 2019, marked a defining moment in RSM\u2019s institutional journey. Before this gathering, rheumatology communities across different parts of Africa, including Southern, Northern, Eastern and Western Africa, often operated through fragmented regional networks.",
+    "The conference created an important platform for these communities to come together, exchange scientific knowledge and develop stronger professional relationships. More than a scientific gathering, it helped lay the groundwork for greater continental collaboration, encouraging joint initiatives, research activity and scientific publications.",
+  ] },
+  { year: "2023", title: "Raising Awareness of Juvenile Idiopathic Arthritis.", text: [
+    "Rheumatic diseases do not affect adults alone. Children can also experience chronic inflammatory conditions that require early recognition, specialist assessment and ongoing care.",
+    "On 20 May 2023, RSM organised an awareness campaign focused on Juvenile Idiopathic Arthritis (JIA), held at the Hennessy Park Hotel. The initiative highlighted the importance of recognising childhood rheumatic diseases and improving understanding of the challenges faced by young patients and their families.",
+    "This work reflects the Society\u2019s broader commitment to ensuring that rheumatology services address the needs of patients across all stages of life.",
+  ] },
+  { year: "2024\u20132025", title: "Building a Culture of Continuous Professional Development.", text: [
+    "As rheumatology continues to evolve, healthcare professionals need regular opportunities to engage with new research, treatments and clinical developments.",
+    "RSM strengthened its educational activities through yearly scientific conferences and quarterly continuing professional development (CPD) programmes. These initiatives create opportunities for clinicians and other healthcare professionals to exchange knowledge, discuss emerging developments and strengthen their clinical capabilities.",
+  ] },
+  { year: "2027", title: "A Shared Educational Future for Paediatric Rheumatology.", future: true, text: [
+    "The next major chapter in RSM\u2019s journey will be the 7th PAFLAR Congress, taking place in Mauritius from 7\u20139 May 2027.",
+    "Hosted by RSM and the Paediatric Society of Mauritius in collaboration with PAFLAR, the congress will bring together regional and international specialists to discuss the future of paediatric rheumatology.",
+    "One of its most important ambitions is to work towards a common curriculum for training the next generation of paediatric rheumatologists across Africa. A shared educational framework could help strengthen specialist training, encourage consistency in clinical learning and support the development of paediatric rheumatology capacity across the region.",
+  ] },
 ];
 
 export const conferences = [
-  { code: "AFLAR / PAFLAR", name: "African League of Associations for Rheumatology", region: "Africa" },
+  { code: "AFLAR", name: "African League of Associations for Rheumatology", region: "Africa" },
+  { code: "PAFLAR", name: "Paediatric Society of the African League Against Rheumatism", region: "Africa" },
   { code: "IRACON", name: "Indian Rheumatology Association", region: "India" },
   { code: "EULAR", name: "European Alliance of Associations for Rheumatology", region: "Europe" },
   { code: "ACR", name: "American College of Rheumatology", region: "United States" },
   { code: "SFR", name: "Société Française de Rhumatologie", region: "France" },
+  { code: "SOFREMIP", name: "Société Francophone pour la Rhumatologie et les Maladies Inflammatoires en Pédiatrie", region: "Francophone" },
+  { code: "JIR", name: "Juvenile Inflammatory Rheumatism network", region: "International" },
+  { code: "Global Task Force", name: "Global Task Force", region: "International" },
 ];
 
 export type Member = { name: string; role: string; title: string; place: string; officer?: boolean; photo?: string };
@@ -207,13 +211,13 @@ export const committee: Member[] = [
   { role: "Secretary", name: "Dr Kamini Boodhoo Munnee", title: "Consultant Rheumatologist", place: "Jawaharlal Nehru Hospital", officer: true },
   { role: "Vice Secretary", name: "Dr Aminah Dauhoo Fokeerbux", title: "Consultant Rheumatologist", place: "Dr A.G. Jeetoo Hospital", officer: true },
   { role: "Treasurer", name: "Dr Meetranand Thakoor", title: "Consultant Rheumatologist", place: "Sir Seewoosagur Ramgoolam National Hospital", officer: true },
-  { role: "Assistant Treasurer", name: "Dr Aroona Mudhu", title: "Consultant in Physical Medicine", place: "Sir Seewoosagur Ramgoolam National Hospital", officer: true, photo: "/images/team/aroona-mudhu.jpg" },
+  { role: "Vice Treasurer", name: "Dr Aroona Mudhu", title: "Consultant in Physical Medicine", place: "Sir Seewoosagur Ramgoolam National Hospital", officer: true, photo: "/images/team/aroona-mudhu.jpg" },
   { role: "Executive Member", name: "Dr Nazeerah Dowlut", title: "Consultant-in-Charge, Rheumatology", place: "Jawaharlal Nehru Hospital", officer: true },
   { role: "Auditor", name: "Dr Manishrai Sookha", title: "Consultant Rheumatologist", place: "Sir Anerood Jugnauth Hospital", officer: true },
-  { role: "Member", name: "Dr Helene Bhoyroo Petit", title: "Consultant Rheumatologist", place: "Private practice" },
-  { role: "Member", name: "Dr Veeraj Ramgoolam", title: "Consultant Rheumatologist", place: "Private practice" },
-  { role: "Member", name: "Dr Sherif Umarkhan", title: "Consultant Rheumatologist", place: "Private practice" },
-  { role: "Member", name: "Dr Noorah Soobratty", title: "Consultant Rheumatologist", place: "Private practice" },
+  { role: "Member", name: "Dr Helene Bhoyroo Petit", title: "Consultant Rheumatologist", place: "Private Practice" },
+  { role: "Member", name: "Dr Veeraj Ramgoolam", title: "Consultant Rheumatologist", place: "Private Practice" },
+  { role: "Member", name: "Dr Sherif Umarkhan", title: "Consultant Rheumatologist", place: "Private Practice" },
+  { role: "Member", name: "Dr Noorah Soobratty", title: "Consultant Rheumatologist", place: "Private Practice" },
   { role: "Member", name: "Dr Khrisna Appavoo", title: "Consultant Rheumatologist", place: "Dr A.G. Jeetoo Hospital" },
 ];
 
@@ -519,7 +523,6 @@ export const aflarPhotos: Photo[] = [
   { src: "/images/aflar2019/a07.jpg", w: 1800, h: 1201, caption: "Delegates at the welcome evening · AFLAR 2019", cat: "AFLAR 2019" },
   { src: "/images/aflar2019/a08.jpg", w: 1800, h: 1201, caption: "Plenary lecture · AFLAR 2019", cat: "AFLAR 2019" },
   { src: "/images/aflar2019/a09.jpg", w: 1800, h: 1201, caption: "Scientific session in the ballroom · AFLAR 2019", cat: "AFLAR 2019" },
-  { src: "/images/aflar2019/a10.jpg", w: 1800, h: 1201, caption: "Delegates following a lecture · AFLAR 2019", cat: "AFLAR 2019" },
   { src: "/images/aflar2019/a11.jpg", w: 1800, h: 1201, caption: "A full ballroom for the scientific programme · AFLAR 2019", cat: "AFLAR 2019" },
   { src: "/images/aflar2019/a12.jpg", w: 1800, h: 1201, caption: "Question from the floor · AFLAR 2019", cat: "AFLAR 2019" },
   { src: "/images/aflar2019/a13.jpg", w: 1800, h: 1201, caption: "Plenary lecture · AFLAR 2019", cat: "AFLAR 2019" },
