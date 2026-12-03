@@ -218,7 +218,7 @@ export const committee: Member[] = [
   { role: "Member", name: "Dr Helene Bhoyroo Petit", title: "Consultant Rheumatologist", place: "Private Practice" },
   { role: "Member", name: "Dr Veeraj Ramgoolam", title: "Consultant Rheumatologist", place: "Private Practice" },
   { role: "Member", name: "Dr Sherif Umarkhan", title: "Consultant Rheumatologist", place: "Private Practice" },
-  { role: "Member", name: "Dr Noorah Soobratty", title: "Consultant Rheumatologist", place: "Private Practice" },
+  { role: "Member", name: "Dr Noorah Soobratty", title: "Consultant Rheumatologist", place: "Private Practice", photo: "/images/team/noorah-soobratty.jpg" },
   { role: "Member", name: "Dr Khrisna Appavoo", title: "Consultant Rheumatologist", place: "Dr A.G. Jeetoo Hospital" },
 ];
 
